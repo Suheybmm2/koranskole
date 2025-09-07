@@ -1,0 +1,622 @@
+
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Masjid Badar Asker – Koranskole</title>
+<style>
+  :root{
+    --bg:#0b1220;--card:#0f172a;--soft:#0c1a33;--text:#e5e7eb;--muted:#b8c3e6;
+    --line:#1e293b;--accent:#10b981;--accent2:#38bdf8;--good:#22c55e;--warn:#f59e0b;--bad:#ef4444;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter,system-ui,Arial;background:linear-gradient(180deg,#0b1220,#0a1330);color:var(--text)}
+  a{color:var(--accent2);text-decoration:none}
+  .container{max-width:1160px;margin:0 auto;padding:22px}
+  header{display:flex;align-items:center;justify-content:space-between;padding:10px 0}
+  .brand{display:flex;gap:10px;align-items:center;font-weight:800}
+  .logo{width:38px;height:38px}
+  .nav a{margin-right:10px}
+  .btn{display:inline-block;padding:10px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.12);
+       background:linear-gradient(135deg,rgba(16,185,129,.18),rgba(16,185,129,.05));color:var(--text);cursor:pointer}
+  .btn.primary{background:var(--accent);color:#081018;border:none;font-weight:800}
+  .btn.warn{background:var(--warn);color:#111827;border:none;font-weight:700}
+  .btn.danger{background:var(--bad);color:#fff;border:none}
+  .input,select,textarea{width:100%;padding:12px 14px;border-radius:14px;border:1px solid #334155;background:#0b1220;color:var(--text);font-size:16px}
+  textarea{min-height:90px}
+  .card{background:
+      radial-gradient(1200px 400px at -10% -10%,rgba(56,189,248,.08),transparent),
+      radial-gradient(1000px 500px at 110% -20%,rgba(16,185,129,.08),transparent),
+      var(--card);
+    padding:20px;border-radius:20px;box-shadow:0 12px 32px rgba(2,6,23,.55);border:1px solid var(--line);margin-bottom:16px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+  .title{font-size:22px;font-weight:900;margin:0 0 6px}
+  .subtitle{color:#aab1c9;margin:0 0 12px}
+  .hidden{display:none}
+  table{width:100%;border-collapse:collapse}
+  th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left}
+  .badge{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid #334155;font-size:12px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(max-width:740px){.row{grid-template-columns:1fr}}
+  /* velkomst-pop */
+  .pop{opacity:0;transform:translateY(6px) scale(.98);animation:pop .6s ease forwards}
+  @keyframes pop{to{opacity:1;transform:translateY(0) scale(1)}}
+  .topic-card{background:linear-gradient(180deg,#0f172a,#0b1220);border:1px solid #1f2a44;border-radius:18px;padding:14px}
+  .topic-img{width:100%;height:140px;object-fit:cover;border-radius:12px;border:1px solid #22304f;margin-bottom:8px;background:#0c1730}
+  .kidz{font-size:15px;line-height:1.6}
+  .pill{display:inline-block;font-size:12px;padding:4px 8px;border:1px solid #2a3757;border-radius:999px;color:#c7d2fe}
+  /* små "illustrasjoner" i stedet for nett-bilder (ingen nettlenker) */
+  .art{width:100%;height:140px;border-radius:12px;border:1px solid #22304f;background:
+    radial-gradient(400px 120px at 20% 0%,rgba(56,189,248,.12),transparent),
+    radial-gradient(360px 120px at 80% 0%,rgba(16,185,129,.12),transparent),
+    linear-gradient(180deg,#0f172a 0%,#0b1220 100%);
+    display:flex;align-items:center;justify-content:center;font-size:56px}
+  .gradeTag{display:inline-block;padding:4px 10px;border-radius:999px;border:1px solid #2a3757}
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="brand">
+      <!-- Enkel moské-logo (SVG) -->
+      <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+        <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#10b981"/></linearGradient></defs>
+        <path d="M32 6l6 6v8h8l6 6v26H12V26l6-6h8V12z" fill="url(#g)" stroke="#0ea5e9" stroke-width="1.2"/>
+        <circle cx="32" cy="10" r="3" fill="#eab308"/>
+      </svg>
+      <span>Masjid Badar Asker – Koranskole</span>
+    </div>
+    <nav class="nav">
+      <span id="who" class="badge hidden"></span>
+      <a href="#" id="navHome" class="hidden">Hjem</a>
+      <a href="#" id="navTopics" class="hidden">Temaer</a>
+      <a href="#" id="navResults" class="hidden">Resultater</a>
+      <a href="#" id="navAdmin" class="hidden">Lærer</a>
+      <button class="btn" id="btnLogout" style="display:none;">Logg ut</button>
+    </nav>
+  </header>
+
+  <!-- INNLOGGING -->
+  <div id="authCard" class="card">
+    <div class="title">Logg inn</div>
+    <p class="subtitle">Elev: skriv <b>navn + kode</b>. Lærer: <b>Mohamed Ali</b> + passord.</p>
+    <div class="row">
+      <input id="loginName" class="input" placeholder="Navn (f.eks. Aisha)" />
+      <input id="loginCode" class="input" type="password" placeholder="Kode (elev) eller lærers passord" />
+    </div>
+    <div style="height:8px"></div>
+    <button class="btn primary" id="btnLogin">Logg inn</button>
+    <button class="btn" id="btnForgot">Glemt kode?</button>
+    <div id="authMsg" class="subtitle" style="margin-top:8px;"></div>
+    <div class="kidz" style="margin-top:10px;">💡 Tips: Korte koder (f.eks. <span class="pill">ali2025</span>, <span class="pill">fatima7</span>) er lette å huske.</div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="dashboard" class="hidden">
+    <div class="grid">
+      <div class="card pop">
+        <div class="title">Velkommen</div>
+        <p id="welcomeText" class="subtitle"></p>
+        <div id="quickLinks"></div>
+      </div>
+      <div class="card pop" style="animation-delay:.05s">
+        <div class="title">Temaer</div>
+        <div id="topicsShortGrid" class="grid"></div>
+      </div>
+      <div class="card pop" style="animation-delay:.08s">
+        <div class="title">Siste resultater</div>
+        <table id="recentResults"><tr><th>Tema</th><th>Poeng</th><th>Karakter</th><th>Dato</th></tr></table>
+      </div>
+    </div>
+  </div>
+
+  <!-- TEMAER -->
+  <div id="topicsView" class="hidden">
+    <div class="card">
+      <div class="title">Temaer om islam</div>
+      <p class="subtitle">Velg et tema – les, se illustrasjoner og ta en liten quiz.</p>
+      <div id="topicsGrid" class="grid"></div>
+    </div>
+
+    <div id="topicDetail" class="card hidden">
+      <div class="title" id="topicTitle"></div>
+      <p class="subtitle" id="topicDesc"></p>
+      <div id="topicBody" class="kidz"></div>
+      <div class="grid" id="videoCards"></div>
+
+      <div class="card" style="margin-top:12px;">
+        <div class="title">Prøve</div>
+        <form id="quizForm"></form>
+        <div id="quizResult" class="subtitle" style="margin-top:8px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULTATER -->
+  <div id="resultsView" class="hidden">
+    <div class="card">
+      <div class="title">Mine resultater</div>
+      <table id="myResults"><tr><th>Tema</th><th>Poeng</th><th>Karakter</th><th>Dato</th></tr></table>
+    </div>
+    <div id="allResultsCard" class="card hidden">
+      <div class="title">Alle resultater (lærer)</div>
+      <table id="allResults"><tr><th>Elev</th><th>Tema</th><th>Poeng</th><th>Karakter</th><th>Dato</th></tr></table>
+      <button class="btn danger" id="btnClearResults">Tøm alle resultater</button>
+    </div>
+  </div>
+
+  <!-- LÆRER -->
+  <div id="adminView" class="hidden">
+    <div class="grid">
+      <div class="card">
+        <div class="title">Elever & koder</div>
+        <p class="subtitle">Opprett/endre elevkode. Se og bekreft «glemt kode» forespørsler.</p>
+        <div class="row">
+          <input id="studentName" class="input" placeholder="Elevnavn (f.eks. Ali)" />
+          <input id="studentCode" class="input" placeholder="Ny kode (f.eks. ali2025)" />
+        </div>
+        <button class="btn primary" id="btnSaveStudent">Lagre/oppdater elev</button>
+        <div style="height:10px"></div>
+        <div class="title" style="font-size:16px">Forespørsler: glemt kode</div>
+        <table id="resetRequests"><tr><th>Elev</th><th>Dato</th><th></th></tr></table>
+      </div>
+
+      <div class="card">
+        <div class="title">Temaer & innhold</div>
+        <div class="row">
+          <input id="topicTitleInput" class="input" placeholder="Tema (f.eks. Wudu)" />
+          <input id="topicDescInput" class="input" placeholder="Kort beskrivelse" />
+        </div>
+        <textarea id="topicBodyInput" class="input" placeholder="Barnevennlig tekst for temaet (ingen lenker)."></textarea>
+        <button class="btn" id="btnAddTopic">Legg til tema</button>
+      </div>
+
+      <div class="card">
+        <div class="title">Prøver (per tema)</div>
+        <div class="row">
+          <select id="quizTopicSelect" class="input"></select>
+          <input id="qPrompt" class="input" placeholder="Spørsmål" />
+        </div>
+        <div class="row">
+          <input id="optA" class="input" placeholder="Alternativ A" />
+          <input id="optB" class="input" placeholder="Alternativ B" />
+        </div>
+        <div class="row">
+          <input id="optC" class="input" placeholder="Alternativ C (valgfritt)" />
+          <input id="optD" class="input" placeholder="Alternativ D (valgfritt)" />
+        </div>
+        <div class="row">
+          <select id="correctOpt" class="input">
+            <option value="A">Riktig: A</option><option value="B">Riktig: B</option>
+            <option value="C">Riktig: C</option><option value="D">Riktig: D</option>
+          </select>
+          <button class="btn primary" id="btnAddQuestion">Legg til spørsmål</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="subtitle" style="margin-top:14px;">© <span id="year"></span> Masjid Badar Asker • Koranskole</footer>
+</div>
+
+<script>
+  // ======== KONFIG / DEMODATA ========
+  const TEACHER_NAME = "Mohamed Ali";
+  const TEACHER_PASS = "koran123"; // bytt gjerne
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Små "illustrasjons-emoji" for tema (offline)
+  const EMOJI = {
+    "Koranen":"📖","Profeten ﷺ":"🕊️","Bønn (Salah)":"🕌","Wudu":"💧","Ramadan & Faste":"🌙",
+    "Zakat":"🤲","Hajj":"🕋","Troen (Iman)":"⭐","Akhlaq (God oppførsel)":"😊","Sira (Livshistorie)":"📜"
+  };
+
+  // startdata
+  const seed = {
+    students: {"benjamin3":"benjamin25","monira2":"monira556","suheyb2":"suheyb1","noaha7":"noah  5","mohaib":"mohaib8","ibrahim":"ibrahim8","said":"said10","nazaha6":"nazaha01"},
+    topics: [
+      t("Koranen","Hva er Koranen og hvordan resiterer vi? Barnevennlig innføring.",
+`Koranen er muslimenes hellige bok. Den ble åpenbart til Profeten Muhammad ﷺ på arabisk. 
+Vi behandler Koranen med respekt: vasker hendene, sitter rolig og lytter. 
+Å lese med <b>tajwīd</b> betyr å uttale bokstavene riktig. Start med korte surer og øv litt hver dag.` ,
+        [
+          q("Hva heter muslimenes hellige bok?","Koranen","Bibelen","Torah","Veda","A"),
+          q("Hva kalles reglene for riktig resitasjon?","Seerah","Tajwīd","Fiqh","Akhlaq","B"),
+          q("Hva gjør vi før vi leser for å vise respekt?","Løper rundt","Vasker hendene","Hopper","Roper høyt","B")
+        ]
+      ),
+      t("Profeten ﷺ","Kort om Profeten Muhammad ﷺ",
+`Profeten Muhammad ﷺ lærte oss å være ærlige, snille og tålmodige. 
+Han fikk åpenbaring fra Allah gjennom engelen Jibril. Vi sier «ﷺ» etter navnet hans for å vise kjærlighet og respekt.` ,
+        [
+          q("Hvem brakte åpenbaringen til Profeten?","Mikael","Israfil","Jibril","Izra'il","C"),
+          q("Hva betyr «ﷺ» etter navnet til Profeten?","Tall","Respekt og fredshilsen","Spørsmål","Tallkode","B"),
+          q("Hva bør vi lære av Profeten?","Snillhet og ærlighet","Å rope","Å lyve","Å være slem","A")
+        ]
+      ),
+      t("Bønn (Salah)","Hvorfor og hvordan vi ber",
+`Muslimer ber fem ganger om dagen. Bønnen holder oss nær Allah. 
+Vi står, bøyer oss og hilser mot Mekka. Før bønn gjør vi wudu for å være rene.` ,
+        [
+          q("Hvor mange daglige bønner er obligatoriske?","3","4","5","6","C"),
+          q("Hvor vender vi oss i bønnen?","Mot nord","Mot sør","Mot Mekka","Mot vest","C"),
+          q("Hva gjør vi før bønn for å bli rene?","Hajj","Wudu","Zakat","Sawm","B")
+        ]
+      ),
+      t("Wudu","Renselse før bønn",
+`Wudu betyr å vaske bestemte deler av kroppen: hender, munn, nese, ansikt, armer, hodet (stryke over), ører og føtter. 
+Det gjør oss klare til bønn. Vi bruker rent vann og sløser ikke.` ,
+        [
+          q("Hva betyr Wudu?","Pilegrimsreise","Renselse","Mat","Gave","B"),
+          q("Skal vi sløse med vann?","Ja","Nei","","B"),
+          q("Hvilken kroppsdel er med i Wudu?","Hånd","Mage","Rygg","Lår","A")
+        ]
+      ),
+      t("Ramadan & Faste","Hvorfor faster vi?",
+`I Ramadan faster muslimer fra soloppgang til solnedgang. 
+Fasting lærer oss tålmodighet og takknemlighet. Vi spiser suhoor før soloppgang og iftar ved solnedgang.` ,
+        [
+          q("Hva heter fasten på arabisk?","Salah","Zakat","Sawm","Hajj","C"),
+          q("Når bryter vi fasten?","Ved soloppgang","Ved solnedgang","Midt på dagen","Aldri","B"),
+          q("Hva lærer fasten oss?","Tålmodighet","Sulting uten mening","Å rope","Å sove hele dagen","A")
+        ]
+      ),
+      t("Zakat","Å hjelpe andre",
+`Zakat er å gi en del av formuen til de som trenger det. 
+Det renser hjertet vårt for grådighet og hjelper samfunnet.` ,
+        [
+          q("Hva handler Zakat om?","Veldedighet","Reise","Bading","Sang","A"),
+          q("Zakat hjelper oss å bli mindre…","Takknemlige","Grådige","Snille","Rolige","B"),
+          q("Hvem hjelper vi med Zakat?","De som trenger det","Bare de rike","Ingen","Bare familie","A")
+        ]
+      ),
+      t("Hajj","Pilegrimsreise",
+`Hajj er pilegrimsreisen til Mekka. Den gjøres en gang i livet hvis man har mulighet. 
+Under Hajj bruker mange hvite klær for å vise likhet.` ,
+        [
+          q("Hvor reiser vi på Hajj?","Medina","Mekka","Jerusalem","Kairo","B"),
+          q("Hva symboliserer de hvite klærne?","Forskjell","Likhet","Farger","Rikdom","B"),
+          q("Når skal man gjøre Hajj?","Hver uke","Aldri","En gang i livet hvis man kan","Hver måned","C")
+        ]
+      ),
+      t("Troen (Iman)","De seks trosartiklene",
+`Iman er tro. Vi tror på Allah, englene, bøkene, profetene, dommens dag og skjebnen (qadr).` ,
+        [
+          q("Hvor mange trosartikler er det?","4","5","6","7","C"),
+          q("Hva betyr «qadr»?","Skjebne","Bønn","Reise","Mat","A"),
+          q("Tror vi på profetene?","Ja","Nei","","A")
+        ]
+      ),
+      t("Akhlaq (God oppførsel)","Å være et godt menneske",
+`Akhlaq betyr god oppførsel: å si sannheten, dele, hjelpe og være høflig. 
+Et smil er en gave!` ,
+        [
+          q("Hva betyr akhlaq?","God oppførsel","Mat","By","Tall","A"),
+          q("Er et smil en gave?","Ja","Nei","","A"),
+          q("Hva skal vi gjøre med andre?","Mobbe","Hjelpe","Stjele","Lyve","B")
+        ]
+      )
+    ]
+  };
+
+  // ======== HJELPEFUNKSJONER FOR DATA ========
+  function t(title, desc, body, quiz){ return {title, desc, body, quiz, videos:[], img: (EMOJI[title]||"📘")}; }
+  function q(prompt,a,b,c,d,correct){ return {prompt, optionA:a, optionB:b, optionC:c||"", optionD:d||"", correct}; }
+
+  // ======== STORAGE ========
+  const K = {
+    students:'mba_students', topics:'mba_topics', results:'mba_results', resets:'mba_resets'
+  };
+  function load(k, fallback){ try{ const v=JSON.parse(localStorage.getItem(k)); return v??fallback; }catch(e){ return fallback; } }
+  function save(k, v){ localStorage.setItem(k, JSON.stringify(v)); }
+
+  // init seed
+  if (!localStorage.getItem(K.students)) save(K.students, seed.students);
+  if (!localStorage.getItem(K.topics)) save(K.topics, seed.topics);
+  if (!localStorage.getItem(K.results)) save(K.results, []);
+  if (!localStorage.getItem(K.resets)) save(K.resets, []);
+
+  // ======== UI HELPERS ========
+  const $ = id => document.getElementById(id);
+  const show = (id,on=true)=>{ const el=typeof id==='string'?$(id):id; el.classList.toggle('hidden',!on); };
+  const esc = s => (s??'').toString().replace(/[&<>"']/g,m=>({ "&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;" }[m]));
+  function pillGrade(n){
+    const color = n>=5? 'var(--good)' : n==4? 'var(--accent)' : n==3? 'var(--warn)' : 'var(--bad)';
+    return `<span class="gradeTag" style="border-color:${color};color:${color}">Karakter: <b>${n}</b></span>`;
+  }
+
+  // ======== NAV ========
+  $('navHome').onclick = (e)=>{e.preventDefault(); loadDashboard();};
+  $('navTopics').onclick = (e)=>{e.preventDefault(); showTopics();};
+  $('navResults').onclick = (e)=>{e.preventDefault(); loadResults();};
+  $('navAdmin').onclick = (e)=>{e.preventDefault(); loadAdmin();};
+  $('btnLogout').onclick = ()=>logout();
+
+  // ======== LOGG INN ========
+  $('btnLogin').onclick = ()=>{
+    const name = $('loginName').value.trim();
+    const code = $('loginCode').value.trim();
+    if (!name){ return $('authMsg').textContent = "Skriv inn navn."; }
+
+    // Lærer
+    if (name === TEACHER_NAME && code === TEACHER_PASS){
+      afterLogin({name:TEACHER_NAME, role:'teacher'});
+      return;
+    }
+
+    // Elev
+    const students = load(K.students,{});
+    const ok = students[name];
+    if (!ok){ $('authMsg').textContent = "Elev ikke funnet. Be læreren legge deg inn."; return; }
+    if (ok !== code){ $('authMsg').textContent = "Feil kode. Prøv igjen eller trykk «Glemt kode?»"; return; }
+    afterLogin({name, role:'student'});
+  };
+
+  $('btnForgot').onclick = ()=>{
+    const name = $('loginName').value.trim();
+    if (!name){ $('authMsg').textContent = "Skriv inn navnet ditt først."; return; }
+    const resets = load(K.resets,[]);
+    resets.push({ name, at: new Date().toISOString() });
+    save(K.resets, resets);
+    $('authMsg').textContent = "Forespørsel om ny kode er sendt til læreren.";
+  };
+
+  function afterLogin(user){
+    localStorage.setItem('mba_current', JSON.stringify(user));
+    $('who').textContent = `${user.role==='teacher'?'Lærer':'Elev'}: ${user.name}`;
+    show('who', true); show('btnLogout', true); show('authCard', false);
+    show('navHome', true); show('navTopics', true); show('navResults', true); show('navAdmin', user.role==='teacher');
+    loadDashboard();
+    // velkomst-pop
+    setTimeout(()=>{
+      const w = $('welcomeText');
+      w.innerHTML = `Hei, <b>${esc(user.name)}</b>! ✨ Velkommen til koranskolen.`;
+      w.classList.add('pop');
+    }, 50);
+  }
+
+  function logout(){
+    localStorage.removeItem('mba_current');
+    show('authCard', true);
+    show('dashboard', false); show('topicsView', false); show('resultsView', false); show('adminView', false);
+    show('btnLogout', false); show('who', false);
+  }
+
+  // ======== DASHBOARD ========
+  function loadDashboard(){
+    const user = JSON.parse(localStorage.getItem('mba_current')||'{}');
+    const topics = load(K.topics,[]);
+    show('dashboard', true); show('topicsView', false); show('resultsView', false); show('adminView', false);
+
+    // kort for temaer (3 stk)
+    const wrap = $('topicsShortGrid'); wrap.innerHTML = '';
+    topics.slice(0,6).forEach((tp, i)=>{
+      const div = document.createElement('div'); div.className='topic-card pop'; div.style.animationDelay = `${i*0.04}s`;
+      div.innerHTML = `
+        <div class="art">${esc(tp.img||"📘")}</div>
+        <div class="title" style="margin-top:8px">${esc(tp.title)}</div>
+        <p class="subtitle">${esc(tp.desc)}</p>
+        <button class="btn" onclick="openTopic(${i})">Åpne</button>
+      `;
+      wrap.appendChild(div);
+    });
+
+    // siste resultater for brukeren
+    const my = load(K.results,[]).filter(r=>r.name===user.name).slice(-6).reverse();
+    const rows = my.length? my.map(r=>`<tr><td>${esc(r.topic)}</td><td>${r.score.text}</td><td>${r.grade}</td><td>${new Date(r.at).toLocaleString()}</td></tr>`).join('')
+                         : '<tr><td colspan="4">Ingen resultater enda</td></tr>';
+    $('recentResults').innerHTML = '<tr><th>Tema</th><th>Poeng</th><th>Karakter</th><th>Dato</th></tr>'+rows;
+
+    $('quickLinks').innerHTML = `<a class="btn" href="#" onclick="showTopics()">Gå til temaer</a>
+                                 <a class="btn" href="#" onclick="loadResults()">Se resultater</a>`;
+  }
+
+  // ======== TEMAER ========
+  function showTopics(){
+    show('dashboard', false); show('topicsView', true); show('resultsView', false); show('adminView', false);
+    const topics = load(K.topics,[]);
+    const grid = $('topicsGrid'); grid.innerHTML='';
+    topics.forEach((tp, i)=>{
+      const card = document.createElement('div'); card.className='topic-card';
+      card.innerHTML = `
+        <div class="art">${esc(tp.img||"📘")}</div>
+        <div class="title" style="margin-top:8px">${esc(tp.title)}</div>
+        <p class="subtitle">${esc(tp.desc)}</p>
+        <button class="btn primary" onclick="openTopic(${i})">Les & ta prøve</button>
+      `;
+      grid.appendChild(card);
+    });
+  }
+
+  function openTopic(idx){
+    const topics = load(K.topics,[]);
+    const tp = topics[idx]; if (!tp) return;
+    show('topicDetail', true);
+    $('topicTitle').textContent = tp.title;
+    $('topicDesc').textContent = tp.desc;
+    $('topicBody').innerHTML = tp.body.split('\n').map(p=>`<p>${esc(p)}</p>`).join('');
+
+    // “videoCards” – vi bruker illustrasjoner/infobokser (offline)
+    const box = $('videoCards'); box.innerHTML = '';
+    const tips = [
+      "📌 Les rolig og tydelig.",
+      "🧼 Husk wudu før bønn.",
+      "🤲 Vær takknemlig og snill.",
+      "🕋 Vend deg mot qibla i bønn.",
+      "😊 Et smil er en gave!"
+    ];
+    tips.forEach(t=>{
+      const c = document.createElement('div'); c.className='topic-card';
+      c.innerHTML = `<div class="title">${t.split(' ')[0]} Tips</div><p class="kidz">${esc(t)}</p>`;
+      box.appendChild(c);
+    });
+
+    // quiz
+    renderQuiz(tp, idx);
+    show('topicsView', true); show('dashboard', false); show('resultsView', false); show('adminView', false);
+  }
+
+  function renderQuiz(tp, idx){
+    const form = $('quizForm'); form.innerHTML='';
+    if (!tp.quiz || !tp.quiz.length){ form.innerHTML='<div class="subtitle">Ingen spørsmål enda.</div>'; return; }
+    tp.quiz.forEach((q,i)=>{
+      const opts = ['A','B','C','D'].map(letter=>{
+        const key = 'option'+letter;
+        if (!q[key]) return '';
+        return `<label><input type="radio" name="q_${i}" value="${letter}"> ${letter}) ${esc(q[key])}</label><br/>`;
+      }).join('');
+      const div = document.createElement('div');
+      div.style.margin='10px 0';
+      div.innerHTML = `<div><b>${i+1}.</b> ${esc(q.prompt)}</div>${opts}`;
+      form.appendChild(div);
+    });
+    const btn = document.createElement('button');
+    btn.className='btn primary'; btn.type='button'; btn.textContent='Lever';
+    btn.onclick = ()=>submitQuiz(idx);
+    form.appendChild(btn);
+    $('quizResult').textContent='';
+  }
+
+  // ======== VURDERING: norsk skala 1–6 + AI-tilbakemelding ========
+  function toGrade(score, total){
+    const pct = total? (score/total)*100 : 0;
+    // enkel terskelmodell for norsk 1–6
+    // 6: ≥90%, 5: ≥80, 4: ≥65, 3: ≥50, 2: ≥35, ellers 1
+    if (pct >= 90) return 6;
+    if (pct >= 80) return 5;
+    if (pct >= 65) return 4;
+    if (pct >= 50) return 3;
+    if (pct >= 35) return 2;
+    return 1;
+  }
+  function aiFeedback(topic, mistakes){
+    if (!mistakes.length) return "Flott! Du svarte riktig på alt. Fortsett slik 👍";
+    const hints = [];
+    const low = mistakes.map(m=>m.prompt.toLowerCase());
+    if (/tajw/i.test(topic.title) || /koran/i.test(topic.title)) hints.push("Øv på <b>tajwīd</b> og begynn med korte surer.");
+    if (/wudu/i.test(topic.title)) hints.push("Repeter rekkefølgen i <b>wudu</b> og spar på vannet.");
+    if (/bønn|salah/i.test(topic.title)) hints.push("Husk retning mot <b>Mekka</b> og ro i bønnen.");
+    if (/ramadan|sawm/i.test(topic.title)) hints.push("Tenk på <b>tålmodighet</b> og gode vaner i faste.");
+    if (/zakat/i.test(topic.title)) hints.push("Husk at <b>zakat</b> handler om å hjelpe de som trenger det.");
+    if (/hajj/i.test(topic.title)) hints.push("Lær hva de hvite klærne symboliserer: <b>likhet</b>.");
+    if (/iman|tro/i.test(topic.title)) hints.push("Repeter de <b>seks trosartiklene</b>.");
+    if (/akhlaq/i.test(topic.title)) hints.push("God oppførsel er å <b>hjelpe</b>, <b>dele</b> og <b>smile</b>.");
+    if (!hints.length) hints.push("Les teksten en gang til og merk deg nøkkelordene.");
+    return "Bra jobbet! Tips videre: " + hints.slice(0,2).join(" ");
+  }
+
+  function submitQuiz(topicIdx){
+    const user = JSON.parse(localStorage.getItem('mba_current')||'{}');
+    if (!user.name){ $('quizResult').textContent = "Du må være innlogget."; return; }
+    const topics = load(K.topics,[]);
+    const tp = topics[topicIdx]; if (!tp) return;
+
+    let score = 0, total = tp.quiz.length;
+    const mistakes = [];
+    tp.quiz.forEach((q,i)=>{
+      const sel = document.querySelector(`input[name="q_${i}"]:checked`);
+      const isCorrect = sel && sel.value === q.correct;
+      if (isCorrect) score++; else mistakes.push(q);
+    });
+
+    const grade = toGrade(score, total);
+    const feedback = aiFeedback(tp, mistakes);
+    const res = { name:user.name, topic:tp.title, score:{num:score,total, text:`${score}/${total}`}, grade, feedback, at:new Date().toISOString() };
+    const all = load(K.results,[]); all.push(res); save(K.results, all);
+
+    $('quizResult').innerHTML = `Du fikk <b>${score}</b> av <b>${total}</b>. ${pillGrade(grade)}<br>${feedback}`;
+    loadDashboard(); // oppdater "siste resultater"
+  }
+
+  // ======== RESULTATER ========
+  function loadResults(){
+    const user = JSON.parse(localStorage.getItem('mba_current')||'{}');
+    show('dashboard', false); show('topicsView', false); show('resultsView', true); show('adminView', false);
+
+    const all = load(K.results,[]);
+    const mine = all.filter(r=>r.name===user.name).slice().reverse();
+    $('myResults').innerHTML = '<tr><th>Tema</th><th>Poeng</th><th>Karakter</th><th>Dato</th></tr>' +
+      (mine.length? mine.map(r=>`<tr><td>${esc(r.topic)}</td><td>${r.score.text}</td><td>${r.grade}</td><td>${new Date(r.at).toLocaleString()}</td></tr>`).join('')
+                  : '<tr><td colspan="4">Ingen resultater enda</td></tr>');
+
+    const isTeacher = user.role==='teacher';
+    show('allResultsCard', isTeacher);
+    if (isTeacher){
+      const rows = all.slice().reverse().map(r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.topic)}</td><td>${r.score.text}</td><td>${r.grade}</td><td>${new Date(r.at).toLocaleString()}</td></tr>`).join('');
+      $('allResults').innerHTML = '<tr><th>Elev</th><th>Tema</th><th>Poeng</th><th>Karakter</th><th>Dato</th></tr>' + (rows||'<tr><td colspan="5">Ingen resultater</td></tr>');
+      $('btnClearResults').onclick = ()=>{
+        if (confirm("Slette alle resultater?")){ save(K.results, []); loadResults(); }
+      };
+    }
+  }
+
+  // ======== ADMIN ========
+  function loadAdmin(){
+    const user = JSON.parse(localStorage.getItem('mba_current')||'{}');
+    if (user.role!=='teacher'){ return; }
+    show('dashboard', false); show('topicsView', false); show('resultsView', false); show('adminView', true);
+
+    // populate selects
+    const topics = load(K.topics,[]);
+    $('quizTopicSelect').innerHTML = topics.map((t,i)=>`<option value="${i}">${esc(t.title)}</option>`).join('');
+    $('topicSelect') && ($('topicSelect').innerHTML = $('quizTopicSelect').innerHTML);
+
+    // reset requests
+    const resets = load(K.resets,[]);
+    $('resetRequests').innerHTML = '<tr><th>Elev</th><th>Dato</th><th></th></tr>' + (resets.length? resets.map((r,i)=>`<tr><td>${esc(r.name)}</td><td>${new Date(r.at).toLocaleString()}</td><td><button class="btn" onclick="confirmReset(${i})">Bekreft</button></td></tr>`).join(''):'<tr><td colspan="3">Ingen forespørsler</td></tr>');
+  }
+
+  // lagre/oppdater elev
+  $('btnSaveStudent').onclick = ()=>{
+    const name = $('studentName').value.trim(); const code = $('studentCode').value.trim();
+    if (!name || !code) return alert("Skriv elevnavn og kode.");
+    const students = load(K.students,{}); students[name]=code; save(K.students,students);
+    alert("Elev lagret/oppdatert.");
+    $('studentName').value=''; $('studentCode').value='';
+  };
+
+  function confirmReset(idx){
+    const resets = load(K.resets,[]);
+    const r = resets[idx]; if (!r) return;
+    const students = load(K.students,{});
+    const ny = prompt(`Ny kode for ${r.name}:`, students[r.name]||"");
+    if (ny){
+      students[r.name]=ny; save(K.students, students);
+      resets.splice(idx,1); save(K.resets, resets);
+      loadAdmin();
+      alert("Ny kode lagret og forespørsel fjernet.");
+    }
+  }
+
+  // nye tema
+  $('btnAddTopic').onclick = ()=>{
+    const title = $('topicTitleInput').value.trim(); const desc = $('topicDescInput').value.trim(); const body = $('topicBodyInput').value.trim();
+    if (!title || !desc || !body) return alert("Skriv tittel, beskrivelse og tekst.");
+    const topics = load(K.topics,[]);
+    topics.push(t(title,desc,body,[]));
+    save(K.topics, topics);
+    $('topicTitleInput').value=''; $('topicDescInput').value=''; $('topicBodyInput').value='';
+    alert("Tema lagt til."); loadAdmin();
+  };
+
+  // nye spørsmål
+  $('btnAddQuestion').onclick = ()=>{
+    const tIdx = parseInt($('quizTopicSelect').value||'0',10);
+    const prompt = $('qPrompt').value.trim();
+    const A = $('optA').value.trim(), B = $('optB').value.trim(), C = $('optC').value.trim(), D = $('optD').value.trim();
+    const correct = $('correctOpt').value;
+    if (!prompt || !A || !B) return alert("Minst A og B må fylles ut.");
+    const topics = load(K.topics,[]);
+    topics[tIdx].quiz = topics[tIdx].quiz || [];
+    topics[tIdx].quiz.push(q(prompt,A,B,C,D,correct));
+    save(K.topics, topics);
+    $('qPrompt').value=''; $('optA').value=''; $('optB').value=''; $('optC').value=''; $('optD').value='';
+    alert("Spørsmål lagt til.");
+  };
+
+  // ======== HJELPERS ========
+  window.openTopic = openTopic; // for onclick i HTML
+</script>
+</body>
+</html>
